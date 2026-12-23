@@ -3,92 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parts of Speech: Ocean Quiz</title>
+  <title>Parts of Speech: Ocean Board Quiz</title>
   <style>
     :root {
-      --ocean-dark: #0e6ba8;
-      --ocean-mid: #38bdf8;
-      --ocean-light: #e0f2fe;
-      --sand-bg: #fef08a;
-      --sand-card: #fffbeb;
+      --ocean-deep: #0369a1;
+      --ocean-mid: #0ea5e9;
+      --ocean-wave: #38bdf8;
+      --foam: #ffffff;
+      --board-yellow: #fef08a;
+      --board-cream: #fffbeb;
       --ink: #0f172a;
-      --coral: #fb7185;
+      --coral: #f43f5e;
       --mint: #10b981;
-      --lavender: #c084fc;
+      --shell-pink: #f472b6;
+      --purple: #7e22ce;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       color: var(--ink);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.45) 0 18px, transparent 19px),
-        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.35) 0 26px, transparent 27px),
-        linear-gradient(180deg, #0284c7 0%, #38bdf8 38%, #bae6fd 100%);
-      padding: 20px 14px 40px;
+        radial-gradient(circle at 12% 16%, rgba(255,255,255,0.5) 0 22px, transparent 23px),
+        radial-gradient(circle at 88% 12%, rgba(255,255,255,0.35) 0 34px, transparent 35px),
+        radial-gradient(circle at 78% 72%, rgba(255,255,255,0.25) 0 18px, transparent 19px),
+        linear-gradient(180deg, #7dd3fc 0%, #0284c7 34%, #0369a1 100%);
+      padding: 26px 14px 54px;
       overflow-x: hidden;
+      position: relative;
     }
 
-    .board-frame {
-      max-width: 960px;
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.18));
+      border: 2px solid rgba(255,255,255,0.55);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-115vh) translateX(24px); opacity: 0; }
+    }
+
+    .scene-wrap {
+      max-width: 1020px;
       margin: 0 auto;
-      background: var(--sand-bg);
-      border: 10px solid #ffffff;
-      outline: 8px solid var(--ocean-mid);
-      border-radius: 36px;
-      box-shadow: 0 20px 45px rgba(2, 62, 138, 0.35);
-      padding: 24px;
       position: relative;
+      z-index: 1;
+    }
+
+    /* ป้ายโพไซดอนและคลื่นด้านบนบอร์ด */
+    .poseidon-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 6px solid #ffffff;
+      border-bottom: none;
+      border-radius: 34px 34px 0 0;
+      padding: 16px 24px;
+      box-shadow: 0 -8px 25px rgba(2, 62, 138, 0.25);
+      color: #fff;
+    }
+    .poseidon-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .trident-icon {
+      font-size: 2.6rem;
+      filter: drop-shadow(0 3px 0 rgba(0,0,0,0.2));
+    }
+    .poseidon-title {
+      font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .poseidon-sub {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+    .month-tag {
+      background: #0f172a;
+      color: #fde047;
+      border: 3px solid #fde047;
+      border-radius: 16px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* กรอบบอร์ดโฟมคลื่นทะเล + พื้นกระดานเหลือง */
+    .board-frame {
+      background: var(--board-yellow);
+      border: 12px solid #ffffff;
+      outline: 9px solid #0ea5e9;
+      border-radius: 0 0 42px 42px;
+      box-shadow: 0 22px 48px rgba(2, 62, 138, 0.4);
+      padding: 26px 24px 32px;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(255,255,255,0.65) 0 14px, transparent 15px),
+        radial-gradient(circle at 92% 18%, rgba(255,255,255,0.55) 0 18px, transparent 19px),
+        radial-gradient(circle at 18% 88%, rgba(255,255,255,0.5) 0 16px, transparent 17px),
+        radial-gradient(circle at 85% 86%, rgba(255,255,255,0.55) 0 20px, transparent 21px),
+        linear-gradient(180deg, #fef9c3 0%, #fef08a 60%, #fde047 100%);
+    }
+
+    .decor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      padding: 0 8px;
     }
 
     .banner {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       justify-content: center;
       align-items: center;
       margin-bottom: 18px;
     }
-
     .banner-pill {
-      background: #fff;
-      border: 3px solid #93c5fd;
-      border-radius: 18px;
-      padding: 8px 18px;
-      font-weight: 800;
-      font-size: clamp(1.3rem, 3.2vw, 2.2rem);
-      box-shadow: 0 5px 0 #7dd3fc;
+      background: #ffffff;
+      border: 4px solid #7dd3fc;
+      border-radius: 22px;
+      padding: 8px 22px;
+      font-weight: 900;
+      font-size: clamp(1.45rem, 3.6vw, 2.5rem);
+      box-shadow: 0 6px 0 #38bdf8;
+      letter-spacing: 0.5px;
     }
     .pill-parts { color: #e11d48; }
     .pill-of { color: #0284c7; }
-    .pill-speech { color: #7e22ce; }
+    .pill-speech { color: var(--purple); }
+
+    /* แถบ 8 ชนิดของบอร์ด */
+    .pos-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .pos-chip {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid #38bdf8;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0369a1;
+      box-shadow: 0 3px 0 #bae6fd;
+    }
 
     .hud {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 18px;
     }
-
     .hud-box {
-      background: var(--sand-card);
-      border: 3px solid #fde047;
-      border-radius: 16px;
-      padding: 10px 12px;
+      background: var(--board-cream);
+      border: 3px solid #facc15;
+      border-radius: 20px;
+      padding: 11px 14px;
       text-align: center;
+      box-shadow: 0 4px 0 rgba(234, 179, 8, 0.35);
     }
-    .hud-label { font-size: 0.8rem; color: #475569; font-weight: 700; }
-    .hud-val { font-size: 1.35rem; font-weight: 900; color: var(--ocean-dark); }
+    .hud-label { font-size: 0.8rem; color: #475569; font-weight: 800; }
+    .hud-val { font-size: 1.4rem; font-weight: 900; color: var(--ocean-deep); }
 
     .panel {
-      background: rgba(255, 255, 255, 0.92);
-      border: 3px solid #7dd3fc;
-      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 4px solid #7dd3fc;
+      border-radius: 28px;
       padding: 22px;
       margin-bottom: 18px;
+      box-shadow: 0 8px 0 rgba(56, 189, 248, 0.25);
     }
 
     .form-grid {
@@ -97,50 +207,49 @@
       gap: 10px;
       margin-top: 12px;
     }
-
     input {
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 2px solid #7dd3fc;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 2.5px solid #38bdf8;
       font-size: 1rem;
-      background: #fff;
+      background: #f8fafc;
     }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-weight: 800;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-weight: 900;
       font-size: 1rem;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease;
     }
     button:active { transform: translateY(2px); }
 
     .btn-primary {
       background: linear-gradient(180deg, #0ea5e9, #0369a1);
       color: #fff;
-      box-shadow: 0 4px 0 #075985;
+      box-shadow: 0 5px 0 #075985;
     }
-
     .btn-secondary {
-      background: #fef9c3;
+      background: #fef08a;
       color: #854d0e;
-      border: 2px solid #facc15;
+      border: 2.5px solid #eab308;
+      box-shadow: 0 4px 0 #ca8a04;
     }
 
     .question-text {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      margin: 8px 0 14px;
-      line-height: 1.5;
+      margin: 8px 0 16px;
+      line-height: 1.6;
     }
-
     .highlight-word {
       background: #fef08a;
-      padding: 2px 8px;
-      border-radius: 8px;
-      border-bottom: 3px solid #f59e0b;
+      padding: 2px 10px;
+      border-radius: 10px;
+      border-bottom: 4px solid #f59e0b;
+      color: #9f1239;
     }
 
     .choices {
@@ -148,135 +257,194 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     .choice-btn {
       background: #f0f9ff;
       border: 3px solid #38bdf8;
       color: #0c4a6e;
       text-align: left;
-      padding: 14px 16px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 0 #bae6fd;
     }
-    .choice-btn.correct { background: #dcfce7; border-color: var(--mint); color: #065f46; }
-    .choice-btn.wrong { background: #ffe4e6; border-color: var(--coral); color: #9f1239; }
+    .choice-btn.correct { background: #dcfce7; border-color: var(--mint); color: #065f46; box-shadow: 0 4px 0 #86efac; }
+    .choice-btn.wrong { background: #ffe4e6; border-color: var(--coral); color: #9f1239; box-shadow: 0 4px 0 #fda4af; }
 
     .explain-box {
       margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
       background: #e0f2fe;
       border-left: 6px solid #0284c7;
       display: none;
     }
 
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 2.5px solid #bae6fd;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.95rem;
       background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
     }
     th, td {
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
+      white-space: nowrap;
     }
     th {
-      background: #0284c7;
+      background: linear-gradient(180deg, #0ea5e9, #0284c7);
       color: #fff;
       font-weight: 800;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .board-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      border: 3px solid #7dd3fc;
+      font-weight: 800;
+      color: #0369a1;
     }
 
     .hidden { display: none; }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .hud { grid-template-columns: repeat(2, 1fr); }
       .form-grid, .choices { grid-template-columns: 1fr; }
+      .poseidon-header { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <div class="board-frame">
-    <div class="banner">
-      <span class="banner-pill pill-parts">Parts</span>
-      <span class="banner-pill pill-of">of</span>
-      <span class="banner-pill pill-speech">Speech</span>
+  <div class="bubbles" id="bubblesLayer"></div>
+
+  <div class="scene-wrap">
+    <div class="poseidon-header">
+      <div class="poseidon-badge">
+        <div class="trident-icon">🔱</div>
+        <div>
+          <div class="poseidon-title">Ocean Board Quiz — เชื่อมบอร์ดห้องเรียน</div>
+          <div class="poseidon-sub">เล่นได้ทุกเมื่อ • เรียงอันดับจากข้อถูกมากสุดและเวลาน้อยสุด</div>
+        </div>
+      </div>
+      <div class="month-tag">🌊 Parts of Speech</div>
     </div>
 
-    <div class="hud">
-      <div class="hud-box">
-        <div class="hud-label">ข้อที่</div>
-        <div class="hud-val" id="hudQ">0 / 10</div>
+    <div class="board-frame">
+      <div class="decor-row">
+        <span>🐚 ⭐</span>
+        <span>🫧 🪸 🫧</span>
+        <span>⭐ 🐚</span>
       </div>
-      <div class="hud-box">
-        <div class="hud-label">ตอบถูก (คะแนน)</div>
-        <div class="hud-val" id="hudScore">0</div>
-      </div>
-      <div class="hud-box">
-        <div class="hud-label">เวลาที่ใช้ (วินาที)</div>
-        <div class="hud-val" id="hudTime">0.0</div>
-      </div>
-      <div class="hud-box">
-        <div class="hud-label">สถานะส่งชีต</div>
-        <div class="hud-val" id="hudSync" style="font-size:0.95rem;">พร้อม</div>
-      </div>
-    </div>
 
-    <!-- หน้าเริ่มเกม -->
-    <div class="panel" id="startScreen">
-      <h2 style="margin:0 0 6px;">🌊 ท้าประลอง Parts of Speech (10 คำถาม)</h2>
-      <p style="margin:0; color:#475569;">
-        จัดอันดับจาก <strong>จำนวนข้อที่ตอบถูกมากสุด</strong> และหากเท่ากันจะดู <strong>เวลาที่ใช้น้อยสุด</strong>
-      </p>
-      <div class="form-grid">
-        <input id="playerName" type="text" placeholder="ชื่อผู้เล่น / ชื่อนักเรียน" required />
-        <input id="playerCls" type="text" placeholder="ห้อง/ชั้น เช่น ม.1" required />
-        <button class="btn-primary" id="startBtn">เริ่มเล่นเลย</button>
+      <div class="banner">
+        <span class="banner-pill pill-parts">Parts</span>
+        <span class="banner-pill pill-of">of</span>
+        <span class="banner-pill pill-speech">Speech</span>
       </div>
-    </div>
 
-    <!-- หน้าเล่นเกม -->
-    <div class="panel hidden" id="quizScreen">
-      <div class="question-text" id="questionText"></div>
-      <div class="choices" id="choicesBox"></div>
-      <div class="explain-box" id="explainBox">
-        <div id="explainText" style="font-weight:700; margin-bottom:10px;"></div>
-        <button class="btn-primary" id="nextBtn">ข้อถัดไป</button>
+      <div class="pos-strip">
+        <span class="pos-chip">Noun</span>
+        <span class="pos-chip">Pronoun</span>
+        <span class="pos-chip">Verb</span>
+        <span class="pos-chip">Adjective</span>
+        <span class="pos-chip">Adverb</span>
+        <span class="pos-chip">Preposition</span>
+        <span class="pos-chip">Conjunction</span>
+        <span class="pos-chip">Interjection</span>
       </div>
-    </div>
 
-    <!-- หน้าสรุปผล -->
-    <div class="panel hidden" id="resultScreen">
-      <h2 style="margin:0 0 8px;">🏆 สรุปผลการเล่น</h2>
-      <p id="summaryText" style="font-size:1.1rem; font-weight:700;"></p>
-      <button class="btn-secondary" id="playAgainBtn">เล่นอีกครั้ง</button>
-    </div>
-
-    <!-- ตารางอันดับ -->
-    <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-        <h3 style="margin:0;">🐠 ตารางอันดับ (Leaderboard)</h3>
-        <button class="btn-secondary" id="refreshBoardBtn">รีเฟรชอันดับ</button>
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-label">ข้อที่</div>
+          <div class="hud-val" id="hudQ">0 / 10</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">ตอบถูก (คะแนน)</div>
+          <div class="hud-val" id="hudScore">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">เวลาที่ใช้ (วินาที)</div>
+          <div class="hud-val" id="hudTime">0.0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">สถานะชีต</div>
+          <div class="hud-val" id="hudSync" style="font-size:0.95rem;">พร้อม</div>
+        </div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>อันดับ</th>
-            <th>ชื่อ (name)</th>
-            <th>ชั้น (cls)</th>
-            <th>ถูก (correct)</th>
-            <th>เวลา (timeUsed)</th>
-            <th>คะแนน (score)</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboardBody"></tbody>
-      </table>
+
+      <!-- หน้าเริ่มเกม -->
+      <div class="panel" id="startScreen">
+        <h2 style="margin:0 0 6px;">🧜‍♀️ ท้าประลอง Parts of Speech (10 คำถาม)</h2>
+        <p style="margin:0; color:#475569;">
+          ระบบหยุดจับเวลาชั่วคราวตอนอ่านเฉลย และส่งผลเข้า Google Sheet (<strong>Scores</strong>) อัตโนมัติ
+        </p>
+        <div class="form-grid">
+          <input id="playerName" type="text" placeholder="ชื่อผู้เล่น / ชื่อนักเรียน" required />
+          <input id="playerCls" type="text" placeholder="ห้อง/ชั้น เช่น ม.1" required />
+          <button class="btn-primary" id="startBtn">เริ่มเล่นเลย</button>
+        </div>
+      </div>
+
+      <!-- หน้าเล่นเกม -->
+      <div class="panel hidden" id="quizScreen">
+        <div class="question-text" id="questionText"></div>
+        <div class="choices" id="choicesBox"></div>
+        <div class="explain-box" id="explainBox">
+          <div id="explainText" style="font-weight:700; margin-bottom:10px;"></div>
+          <button class="btn-primary" id="nextBtn">ข้อถัดไป</button>
+        </div>
+      </div>
+
+      <!-- หน้าสรุปผล -->
+      <div class="panel hidden" id="resultScreen">
+        <h2 style="margin:0 0 8px;">🏆 สรุปผลการเล่น</h2>
+        <p id="summaryText" style="font-size:1.1rem; font-weight:800;"></p>
+        <button class="btn-secondary" id="playAgainBtn">เล่นอีกครั้ง</button>
+      </div>
+
+      <!-- ตารางอันดับ -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <h3 style="margin:0;">🐠 ตารางอันดับ (Leaderboard)</h3>
+          <button class="btn-secondary" id="refreshBoardBtn">รีเฟรชอันดับ</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>ชื่อ (name)</th>
+                <th>ชั้น (cls)</th>
+                <th>ถูก (correct)</th>
+                <th>เวลา (timeUsed)</th>
+                <th>คะแนน (score)</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="board-footer">
+        <span>🧜‍♀️ โลกใต้ทะเล • 8 ชนิดของคำ</span>
+        <span>🐠 เชื่อมต่อ Google Sheet (Scores)</span>
+      </div>
     </div>
   </div>
 
   <script>
-    // ใส่ URL ของ Google Apps Script Web App ที่ผูกกับชีต "Scores"
-    const SHEET_WEB_APP_URL = "";
+    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWSj-F6AfWaeSJ0tqJhdTzy7dbflSD_cfUyZXMa7bnv2RsNRwp1W5rQvgJVxLE";
     const STORAGE_KEY = "pos_ocean_quiz_scores_v1";
 
     const QUESTIONS = [
@@ -291,6 +459,22 @@
       { sentence: 'Poseidon holds a golden <span class="highlight-word">trident</span>.', answer: "Noun", options: ["Verb", "Adjective", "Noun", "Conjunction"], explain: "trident เป็นคำนาม (Noun) เรียกชื่อสิ่งของ" },
       { sentence: 'They sailed <span class="highlight-word">across</span> the calm bay.', answer: "Preposition", options: ["Pronoun", "Preposition", "Adverb", "Interjection"], explain: "across เป็นคำบุพบท (Preposition) บอกทิศทาง" }
     ];
+
+    // สร้างฟองอากาศลอยในฉากหลัง
+    (function initBubbles() {
+      const layer = document.getElementById("bubblesLayer");
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement("div");
+        b.className = "bubble";
+        const size = 14 + Math.random() * 28;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.animationDuration = `${8 + Math.random() * 9}s`;
+        b.style.animationDelay = `${Math.random() * 6}s`;
+        layer.appendChild(b);
+      }
+    })();
 
     let state = {
       id: 1,
