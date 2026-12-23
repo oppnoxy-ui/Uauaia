@@ -65,7 +65,6 @@
       z-index: 1;
     }
 
-    /* ป้ายโพไซดอนและคลื่นด้านบนบอร์ด */
     .poseidon-header {
       display: flex;
       align-items: center;
@@ -108,7 +107,6 @@
       white-space: nowrap;
     }
 
-    /* กรอบบอร์ดโฟมคลื่นทะเล + พื้นกระดานเหลือง */
     .board-frame {
       background: var(--board-yellow);
       border: 12px solid #ffffff;
@@ -156,7 +154,6 @@
     .pill-of { color: #0284c7; }
     .pill-speech { color: var(--purple); }
 
-    /* แถบ 8 ชนิดของบอร์ด */
     .pos-strip {
       display: flex;
       flex-wrap: wrap;
@@ -383,7 +380,6 @@
         </div>
       </div>
 
-      <!-- หน้าเริ่มเกม -->
       <div class="panel" id="startScreen">
         <h2 style="margin:0 0 6px;">🧜‍♀️ ท้าประลอง Parts of Speech (10 คำถาม)</h2>
         <p style="margin:0; color:#475569;">
@@ -396,7 +392,6 @@
         </div>
       </div>
 
-      <!-- หน้าเล่นเกม -->
       <div class="panel hidden" id="quizScreen">
         <div class="question-text" id="questionText"></div>
         <div class="choices" id="choicesBox"></div>
@@ -406,14 +401,12 @@
         </div>
       </div>
 
-      <!-- หน้าสรุปผล -->
       <div class="panel hidden" id="resultScreen">
         <h2 style="margin:0 0 8px;">🏆 สรุปผลการเล่น</h2>
         <p id="summaryText" style="font-size:1.1rem; font-weight:800;"></p>
         <button class="btn-secondary" id="playAgainBtn">เล่นอีกครั้ง</button>
       </div>
 
-      <!-- ตารางอันดับ -->
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
           <h3 style="margin:0;">🐠 ตารางอันดับ (Leaderboard)</h3>
@@ -444,7 +437,7 @@
   </div>
 
   <script>
-    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWSj-F6AfWaeSJ0tqJhdTzy7dbflSD_cfUyZXMa7bnv2RsNRwp1W5rQvgJVxLE";
+    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwQ61aPtOoiuzqprPfsTIlw2HgHUwQ7OP3HNn9GKCnnGBE-0DB4Ve28j7TA2nUC_NLaaQ/exec";
     const STORAGE_KEY = "pos_ocean_quiz_scores_v1";
 
     const QUESTIONS = [
@@ -460,7 +453,6 @@
       { sentence: 'They sailed <span class="highlight-word">across</span> the calm bay.', answer: "Preposition", options: ["Pronoun", "Preposition", "Adverb", "Interjection"], explain: "across เป็นคำบุพบท (Preposition) บอกทิศทาง" }
     ];
 
-    // สร้างฟองอากาศลอยในฉากหลัง
     (function initBubbles() {
       const layer = document.getElementById("bubblesLayer");
       for (let i = 0; i < 16; i++) {
