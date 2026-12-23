@@ -437,7 +437,7 @@
   </div>
 
   <script>
-    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwQ61aPtOoiuzqprPfsTIlw2HgHUwQ7OP3HNn9GKCnnGBE-0DB4Ve28j7TA2nUC_NLaaQ/exec";
+    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwCjLn-i1E-H_8t5zAiSOQ3HmUT1bYGS-2IvUEsKbjzcmBjcfGLNTQWyJwCgmymka-BmQ/exec";
     const STORAGE_KEY = "pos_ocean_quiz_scores_v1";
 
     const QUESTIONS = [
@@ -569,7 +569,7 @@
         await fetch(SHEET_WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(entry)
         });
         el("hudSync").textContent = "บันทึกแล้ว";
