@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parts of Speech: Ocean Quiz</title>
+  <style>
+    :root {
+      --ocean-dark: #0e6ba8;
+      --ocean-mid: #38bdf8;
+      --ocean-light: #e0f2fe;
+      --sand-bg: #fef08a;
+      --sand-card: #fffbeb;
+      --ink: #0f172a;
+      --coral: #fb7185;
+      --mint: #10b981;
+      --lavender: #c084fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.45) 0 18px, transparent 19px),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.35) 0 26px, transparent 27px),
+        linear-gradient(180deg, #0284c7 0%, #38bdf8 38%, #bae6fd 100%);
+      padding: 20px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    .board-frame {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--sand-bg);
+      border: 10px solid #ffffff;
+      outline: 8px solid var(--ocean-mid);
+      border-radius: 36px;
+      box-shadow: 0 20px 45px rgba(2, 62, 138, 0.35);
+      padding: 24px;
+      position: relative;
+    }
+
+    .banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .banner-pill {
+      background: #fff;
+      border: 3px solid #93c5fd;
+      border-radius: 18px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: clamp(1.3rem, 3.2vw, 2.2rem);
+      box-shadow: 0 5px 0 #7dd3fc;
+    }
+    .pill-parts { color: #e11d48; }
+    .pill-of { color: #0284c7; }
+    .pill-speech { color: #7e22ce; }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hud-box {
+      background: var(--sand-card);
+      border: 3px solid #fde047;
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hud-label { font-size: 0.8rem; color: #475569; font-weight: 700; }
+    .hud-val { font-size: 1.35rem; font-weight: 900; color: var(--ocean-dark); }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #7dd3fc;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #7dd3fc;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: translateY(2px); }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #0ea5e9, #0369a1);
+      color: #fff;
+      box-shadow: 0 4px 0 #075985;
+    }
+
+    .btn-secondary {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 2px solid #facc15;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 8px 0 14px;
+      line-height: 1.5;
+    }
+
+    .highlight-word {
+      background: #fef08a;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border-bottom: 3px solid #f59e0b;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .choice-btn {
+      background: #f0f9ff;
+      border: 3px solid #38bdf8;
+      color: #0c4a6e;
+      text-align: left;
+      padding: 14px 16px;
+    }
+    .choice-btn.correct { background: #dcfce7; border-color: var(--mint); color: #065f46; }
+    .choice-btn.wrong { background: #ffe4e6; border-color: var(--coral); color: #9f1239; }
+
+    .explain-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #e0f2fe;
+      border-left: 6px solid #0284c7;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    th {
+      background: #0284c7;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 680px) {
+      .hud { grid-template-columns: repeat(2, 1fr); }
+      .form-grid, .choices { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board-frame">
+    <div class="banner">
+      <span class="banner-pill pill-parts">Parts</span>
+      <span class="banner-pill pill-of">of</span>
+      <span class="banner-pill pill-speech">Speech</span>
+    </div>
+
+    <div class="hud">
+      <div class="hud-box">
+        <div class="hud-label">ข้อที่</div>
+        <div class="hud-val" id="hudQ">0 / 10</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">ตอบถูก (คะแนน)</div>
+        <div class="hud-val" id="hudScore">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">เวลาที่ใช้ (วินาที)</div>
+        <div class="hud-val" id="hudTime">0.0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">สถานะส่งชีต</div>
+        <div class="hud-val" id="hudSync" style="font-size:0.95rem;">พร้อม</div>
+      </div>
+    </div>
+
+    <!-- หน้าเริ่มเกม -->
+    <div class="panel" id="startScreen">
+      <h2 style="margin:0 0 6px;">🌊 ท้าประลอง Parts of Speech (10 คำถาม)</h2>
+      <p style="margin:0; color:#475569;">
+        จัดอันดับจาก <strong>จำนวนข้อที่ตอบถูกมากสุด</strong> และหากเท่ากันจะดู <strong>เวลาที่ใช้น้อยสุด</strong>
+      </p>
+      <div class="form-grid">
+        <input id="playerName" type="text" placeholder="ชื่อผู้เล่น / ชื่อนักเรียน" required />
+        <input id="playerCls" type="text" placeholder="ห้อง/ชั้น เช่น ม.1" required />
+        <button class="btn-primary" id="startBtn">เริ่มเล่นเลย</button>
+      </div>
+    </div>
+
+    <!-- หน้าเล่นเกม -->
+    <div class="panel hidden" id="quizScreen">
+      <div class="question-text" id="questionText"></div>
+      <div class="choices" id="choicesBox"></div>
+      <div class="explain-box" id="explainBox">
+        <div id="explainText" style="font-weight:700; margin-bottom:10px;"></div>
+        <button class="btn-primary" id="nextBtn">ข้อถัดไป</button>
+      </div>
+    </div>
+
+    <!-- หน้าสรุปผล -->
+    <div class="panel hidden" id="resultScreen">
+      <h2 style="margin:0 0 8px;">🏆 สรุปผลการเล่น</h2>
+      <p id="summaryText" style="font-size:1.1rem; font-weight:700;"></p>
+      <button class="btn-secondary" id="playAgainBtn">เล่นอีกครั้ง</button>
+    </div>
+
+    <!-- ตารางอันดับ -->
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <h3 style="margin:0;">🐠 ตารางอันดับ (Leaderboard)</h3>
+        <button class="btn-secondary" id="refreshBoardBtn">รีเฟรชอันดับ</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>อันดับ</th>
+            <th>ชื่อ (name)</th>
+            <th>ชั้น (cls)</th>
+            <th>ถูก (correct)</th>
+            <th>เวลา (timeUsed)</th>
+            <th>คะแนน (score)</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // ใส่ URL ของ Google Apps Script Web App ที่ผูกกับชีต "Scores"
+    const SHEET_WEB_APP_URL = "";
+    const STORAGE_KEY = "pos_ocean_quiz_scores_v1";
+
+    const QUESTIONS = [
+      { sentence: 'The <span class="highlight-word">dolphin</span> jumped over the wave.', answer: "Noun", options: ["Noun", "Verb", "Adjective", "Adverb"], explain: "dolphin เป็นคำนาม (Noun) เรียกชื่อสัตว์" },
+      { sentence: '<span class="highlight-word">She</span> found a shiny pearl.', answer: "Pronoun", options: ["Pronoun", "Noun", "Preposition", "Conjunction"], explain: "She เป็นคำสรรพนาม (Pronoun) ใช้แทนชื่อคน" },
+      { sentence: 'Fish <span class="highlight-word">swim</span> together in the reef.', answer: "Verb", options: ["Adjective", "Verb", "Noun", "Adverb"], explain: "swim เป็นคำกริยา (Verb) แสดงการกระทำ" },
+      { sentence: 'We saw a <span class="highlight-word">colorful</span> coral garden.', answer: "Adjective", options: ["Adverb", "Preposition", "Adjective", "Interjection"], explain: "colorful เป็นคำคุณศัพท์ (Adjective) ขยายคำนาม coral" },
+      { sentence: 'The turtle moved <span class="highlight-word">slowly</span> on the sand.', answer: "Adverb", options: ["Adverb", "Noun", "Conjunction", "Pronoun"], explain: "slowly เป็นคำกริยาวิเศษณ์ (Adverb) ขยายกริยา moved" },
+      { sentence: 'A crab hid <span class="highlight-word">under</span> the rock.', answer: "Preposition", options: ["Conjunction", "Interjection", "Preposition", "Verb"], explain: "under เป็นคำบุพบท (Preposition) บอกตำแหน่ง" },
+      { sentence: 'I like shells <span class="highlight-word">and</span> starfish.', answer: "Conjunction", options: ["Adjective", "Conjunction", "Pronoun", "Noun"], explain: "and เป็นคำสันธาน (Conjunction) เชื่อมคำ" },
+      { sentence: '<span class="highlight-word">Wow!</span> Look at that giant whale.', answer: "Interjection", options: ["Interjection", "Adverb", "Preposition", "Verb"], explain: "Wow! เป็นคำอุทาน (Interjection) แสดงอารมณ์" },
+      { sentence: 'Poseidon holds a golden <span class="highlight-word">trident</span>.', answer: "Noun", options: ["Verb", "Adjective", "Noun", "Conjunction"], explain: "trident เป็นคำนาม (Noun) เรียกชื่อสิ่งของ" },
+      { sentence: 'They sailed <span class="highlight-word">across</span> the calm bay.', answer: "Preposition", options: ["Pronoun", "Preposition", "Adverb", "Interjection"], explain: "across เป็นคำบุพบท (Preposition) บอกทิศทาง" }
+    ];
+
+    let state = {
+      id: 1,
+      name: "",
+      cls: "",
+      index: 0,
+      correct: 0,
+      elapsedMs: 0,
+      lastTick: null,
+      timerId: null,
+      paused: false
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function startTimer() {
+      stopTimer();
+      state.lastTick = performance.now();
+      state.paused = false;
+      state.timerId = setInterval(() => {
+        if (state.paused) return;
+        const now = performance.now();
+        state.elapsedMs += now - state.lastTick;
+        state.lastTick = now;
+        el("hudTime").textContent = (state.elapsedMs / 1000).toFixed(1);
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = null;
+    }
+
+    function getLocalScores() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalScore(entry) {
+      const list = getLocalScores();
+      list.push(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function sortScores(list) {
+      return [...list].sort((a, b) => {
+        if (Number(b.correct) !== Number(a.correct)) return Number(b.correct) - Number(a.correct);
+        return Number(a.timeUsed) - Number(b.timeUsed);
+      });
+    }
+
+    function renderLeaderboard(list) {
+      const sorted = sortScores(list).slice(0, 20);
+      const tbody = el("leaderboardBody");
+      if (!sorted.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;">ยังไม่มีข้อมูลคะแนน</td></tr>';
+        return;
+      }
+      tbody.innerHTML = sorted.map((row, i) => `
+        <tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td>${escapeHtml(row.name)}</td>
+          <td>${escapeHtml(row.cls)}</td>
+          <td>${row.correct} / 10</td>
+          <td>${Number(row.timeUsed).toFixed(1)}s</td>
+          <td>${row.score}</td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    async function loadLeaderboard() {
+      const local = getLocalScores();
+      renderLeaderboard(local);
+      if (!SHEET_WEB_APP_URL) return;
+      try {
+        const res = await fetch(SHEET_WEB_APP_URL);
+        const data = await res.json();
+        if (Array.isArray(data.scores)) renderLeaderboard(data.scores);
+      } catch {
+        el("hudSync").textContent = "ออฟไลน์";
+      }
+    }
+
+    async function submitScore(entry) {
+      saveLocalScore(entry);
+      renderLeaderboard(getLocalScores());
+      if (!SHEET_WEB_APP_URL) {
+        el("hudSync").textContent = "เก็บในเครื่อง";
+        return;
+      }
+      el("hudSync").textContent = "กำลังส่ง...";
+      try {
+        await fetch(SHEET_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        });
+        el("hudSync").textContent = "บันทึกแล้ว";
+        setTimeout(loadLeaderboard, 900);
+      } catch {
+        el("hudSync").textContent = "ส่งไม่สำเร็จ";
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.index];
+      state.paused = false;
+      state.lastTick = performance.now();
+      el("hudQ").textContent = `${state.index + 1} / ${QUESTIONS.length}`;
+      el("questionText").innerHTML = q.sentence;
+      el("explainBox").style.display = "none";
+      const box = el("choicesBox");
+      box.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(opt, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(opt, btn) {
+      state.paused = true;
+      const q = QUESTIONS[state.index];
+      const buttons = [...el("choicesBox").querySelectorAll("button")];
+      buttons.forEach((b) => (b.disabled = true));
+
+      const isCorrect = opt === q.answer;
+      if (isCorrect) {
+        state.correct += 1;
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+        buttons.find((b) => b.textContent === q.answer)?.classList.add("correct");
+      }
+
+      el("hudScore").textContent = state.correct;
+      el("explainText").textContent = `${isCorrect ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูก"} — ${q.explain}`;
+      el("explainBox").style.display = "block";
+      el("nextBtn").textContent = state.index === QUESTIONS.length - 1 ? "ดูสรุปผล" : "ข้อถัดไป";
+    }
+
+    function finishGame() {
+      stopTimer();
+      const timeUsed = Number((state.elapsedMs / 1000).toFixed(1));
+      const speedBonus = Math.max(0, Math.round((120 - timeUsed) * 5));
+      const score = state.correct * 100 + speedBonus;
+      const entry = {
+        id: Date.now(),
+        name: state.name,
+        cls: state.cls,
+        correct: state.correct,
+        timeUsed,
+        score,
+        timestamp: new Date().toISOString()
+      };
+
+      el("quizScreen").classList.add("hidden");
+      el("resultScreen").classList.remove("hidden");
+      el("summaryText").textContent =
+        `${entry.name} (${entry.cls}) ตอบถูก ${entry.correct}/10 ข้อ | เวลา ${entry.timeUsed}s | คะแนน ${entry.score}`;
+
+      submitScore(entry);
+    }
+
+    el("startBtn").onclick = () => {
+      const name = el("playerName").value.trim();
+      const cls = el("playerCls").value.trim();
+      if (!name || !cls) return alert("กรอกชื่อและห้อง/ชั้นก่อนครับ");
+
+      state = {
+        id: Date.now(),
+        name,
+        cls,
+        index: 0,
+        correct: 0,
+        elapsedMs: 0,
+        lastTick: performance.now(),
+        timerId: null,
+        paused: false
+      };
+      el("hudScore").textContent = "0";
+      el("hudTime").textContent = "0.0";
+      el("startScreen").classList.add("hidden");
+      el("resultScreen").classList.add("hidden");
+      el("quizScreen").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    };
+
+    el("nextBtn").onclick = () => {
+      if (state.index < QUESTIONS.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    };
+
+    el("playAgainBtn").onclick = () => {
+      el("resultScreen").classList.add("hidden");
+      el("startScreen").classList.remove("hidden");
+    };
+
+    el("refreshBoardBtn").onclick = loadLeaderboard;
+
+    loadLeaderboard();
+  </script>
+</body>
+</html>
